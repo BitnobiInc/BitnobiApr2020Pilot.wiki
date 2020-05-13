@@ -31,12 +31,12 @@ Run this command to install Certbot.
 sudo apt-get install certbot
 ```
 
-Run this command to get a certificate. Certbot will temporarily spin up a webserver on your machine. It will prompt you to for an email address, request agreement of license, and the FQDN of your VM (e.g. test-bitnobi-1.centralus.cloudapp.azure.com).
+Run this command to get a certificate. Certbot will temporarily spin up a webserver on your machine. It will prompt you to for an email address, request agreement of license, and the FQDN of your VM (e.g. aws1.bitnobi.com).
 ```
 sudo certbot certonly --standalone
 ```
 
-All generated keys and issued certificates can be found in /etc/letsencrypt/live/$domain
+All generated keys and issued certificates can be found in the `/etc/letsencrypt/live/<domain name>` folder where the domain name is something like "aws1.bitnobi.com".
 
 ### 4. Examine certificate contents
 For example if your VM's FQDN is `aws1.bitnobi.com` , you can check the certificate with the following command:
