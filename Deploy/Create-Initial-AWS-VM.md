@@ -1,109 +1,67 @@
-An Azure VM can be used to run Bitnobi.
+An AWS VM can be used to run Bitnobi.
 
-The first time you will need to create a VM specifying a lot of details. Once you have one VM, we recommend that you create a custom image from it. This allows you to deploy a new VM with a single Azure command.
+AWS does offer a free tier for 12 months, but currently this is restricted to an EC2 instance (Linux t2.micro) that does not have enough RAM to run Bitnobi. At a very minimum 4 GB is required to run Bitnobi (t2.medium instance). Fortunately this is quite reasonably priced (around $1 USD/day).
 
-Here is an example of the steps needed to create an Azure VM suitable for running the pilot version of Bitnobi. Please subsititute your values for the Subscription, Resource group, VM name, username etc.
+Here is an example of the steps needed to create an AWS VM suitable for running the pilot version of Bitnobi. Please substitute your values for VM name, username etc.
 
 ### 1. Start:
-* log into https://portal.azure.com with your Azure account
-* navigate to: `Home > Virtual machines` and press the `Add` button
+* log into https://aws.amazon.com/console/ with your AWS account. In my case this took me to the US East (Ohio) Region.
+* navigate to: `Services > Compute > EC2` and press the `Launch instance` button. 
 
 ### 2. Basics
-in the **Basics** section enter the following:
+in the **EC2** section:
+* Select the Ubuntu Server 18.04 LTS / 64-bit (x86) VM
+* Select the t2.medium instance (4 GiB RAM, 2 vCPU)
+* press `Configure Instance Details` and enter:
 ```
-Subscription: mySubscription
-Resource group: myResourceGroup
-VM name: myVM
-Region: (US) Central US
-Image: Ubuntu Server 18.04 LTS
-Size: Standard B2ms (2 vcpu, 8 GB RAM)
-
-Administrator account:
-Authentication type: Password
-Username: bitnobi
-Password: <your password>
-Confirm password: 
-
-Inbound port rules:
-SSH(22)  - to allow remotely connecting to the VM once it is started
-```
-Remember the Username and Password you specified above. These are the credentials you will need to log into the VM via SSH.
-
-### 3. Disks
-in the **Disks** section enter the following:
-```
-OS disk type: Premium SSD
-```
-Press the link `Create and attach a new disk` and enter the following:
-```
-Disk type: Standard HDD
-Name: myVM_DataDisk_0
-Size (GiB): 64
-Source type: None (empty disk)
+Auto-assign Public IP - enable
 ```
 
-### 4. Networking:
-in the **Networking** section enter the following:
-```
-Virtual network: myVM-vnet 
-Subnet: default
-Public IP: myVM-ip
+### 3. Storage
+Press the `Add Storage` button to go to the next step. default storage is 8 GiB, Free tier eligible for up to 30 GiB so enter 30 GiB for storage.
 
-NIC network security group: Basic
-Public inbound ports: Allow selected ports
-Select inbound ports: SSH
-Accelereated networking: off
-Load Balancing: No
-```
+### 4. Add tags
+Press the `Add tags` button to go to the next step. Nothing to add here.
 
-### 5. Management:
-In the `Management` section enter the following:
-```
-Enable basic plan for free: Yes
+### 5. Networking:
+Press the `Configure Security Group` button. By default it enables SSH to access the VM.
+Press the `Add rules` button to create rules for the following ports:
+* port 3000 (Bitnobi Web UI)
+* port 8888 (Jupyter notebooks)
+* port 80 (HTTP port) for getting letencrypt certificate.
+* port 443 (HTTPS port) for getting letencrypt certificate.
 
-Monitoring: 
-Boot diagnostics: On
-OS guest diagnostics: Off
-Diagnostics storage account: bitnobitestdiag
+### 6. Launching VM
+* Press the `Create new key pair` button and enter a name (e.g. bitnobi_aws_demo) for the key pair.
+* Press the `Download (*.pem)` button to down load the file to your local laptop. This will be needed to establish an SSH session with your VM.
+* Launch the VM.
 
-Identity: off
-Auto-shutdown: off
-Backup: off
-```
+### 7. Configuring PuTTY on your laptop
+use PuTTYgen to transfrom *.pem file into a *.ppk file using the instructions at:
+https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/putty.html
 
-### 6. Review and Create
-* Review the parameters and press `Create`.
-* deployment can take about 2 minutes.
+### 8. Connecting to your new VM
 
+click "View Instances" in the AWS EC2 console to see status of VMs. Once your VM is deployed, make note of the public IP address and instance name. Something like:
+```
+public DNS: ec2-3-131-190-75.us-east-2.compute.amazonaws.com
+public IP: 3.135.190.65
+```
+Here are instructions launch PuTTY on your Windows laptop and set up an entry for `bitnobi_aws_demo`:
+* enter IP address into "Host Name" field, port 22
+* select SSH for connection type, 
+* Go to Category > Connection > Data, enter "ubuntu" for username
+* Go to Category > Connection > SSH > Auth, click browser and select .ppk file for VM.
+* Go to Category > Session and save settings.
+* click `Open` to connect to your new AWS VM
 
-### 7. Open more ports
-Once the VM is created, go to the `Networking` section of the VM, press the `Add inbound port rule` and enter:
-```
-Destination port ranges: 3000
-Protocol: TCP
-Action: Allow
-Name: Bitnobi
-```
-Press the `Save` button and then add another rule:
-```
-Destination port ranges: 8888
-Protocol: TCP
-Action: Allow
-Name: Jupyter-notebooks
-```
-Note the `NIC Public IP` value. This is the IP address that you will use to SSH to the new VM. Alternatively you can assign a DNS name once the VM is created.
+Now you can continue with the Bitnobi deployment instructions in the [[Deploy Bitnobi]] page.
+
 
 ### 8. Log into the new VM
 Use SSH (e.g. with the `putty` application on Windows, or `terminal` and `ssh` on Mac) to log into your new VM. Now you can continue with the Bitnobi deployment instructions in the [[Deploy Bitnobi]] page.
 
-### 9. Mount Data Drive
-Note that you need to mount the data drive that you allocated in the "Disks" section above. This can be done in the bash shell following the instructions in https://docs.microsoft.com/en-us/azure/virtual-machines/linux/attach-disk-portal#connect-to-the-linux-vm-to-mount-the-new-disk
-
-You may want to restart the VM to verify that the automount of the /datadrive is working correctly.
-
-You can use the `df -H` command to verify what disks are mounted.
-
-### 10. Deploy Docker
+### 9. Deploy Docker
 Bitnobi is distributed as docker images and so docker community edition must be installed on your VM. To test if docker is installed type the command `docker -v` and it should return something like:
 ```
 Docker version 19.03.5, build 633a0ea838
