@@ -10,7 +10,7 @@ A fully qualified domain name is required to get a CA signed certificate. Note t
 ### 2. Temporarily open up port 80
 The certbot software temporarily starts up a website to prove to letencrypt that you have control of this FQDN. To do this, port 80 must be accessible on your VM.
 
-The initial instructions for creating the AWS VM included opening an Using the Azure portal, navigate to your VM's `Networking` settings. If port 80 is not in the list of "Inbound port rules", press the button `add an inbound port rule` and add port 80 to the `Destination port ranges` field.
+The initial instructions for creating the AWS VM included opening up port 80 and 443 so this should be sufficient.
 
 ### 3. Install Certbot into your VM
 The `certbot` software (certbot.eff.org) is what generates and renews certificates for your VM. 
@@ -39,7 +39,7 @@ sudo certbot certonly --standalone
 All generated keys and issued certificates can be found in /etc/letsencrypt/live/$domain
 
 ### 4. Examine certificate contents
-For example if your VM's FQDN is `test-bitnobi-1.centralus.cloudapp.azure.com` , you can check the certificate with the following command:
+For example if your VM's FQDN is `aws1.bitnobi.com` , you can check the certificate with the following command:
 ```
-sudo openssl x509 -in /etc/letsencrypt/live/test-bitnobi-1.centralus.cloudapp.azure.com/fullchain.pem -noout -text
+sudo openssl x509 -in /etc/letsencrypt/live/aws1.bitnobi.com/fullchain.pem -noout -text
 ```
