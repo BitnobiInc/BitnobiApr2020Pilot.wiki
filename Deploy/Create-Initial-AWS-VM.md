@@ -25,7 +25,7 @@ Press the `Add tags` button to go to the next step. Nothing to add here.
 
 ### 5. Networking:
 Press the `Configure Security Group` button. By default it enables SSH to access the VM.
-Press the `Add rules` button to create rules for the following ports:
+Press the `Add rules` button to create Inbound Port rules for the following ports:
 * port 3000 (Bitnobi Web UI)
 * port 8888 (Jupyter notebooks)
 * port 80 (HTTP port) for getting letencrypt certificate.
