@@ -1,10 +1,10 @@
-### Bitnobi February 2020 Pilot release
+### Bitnobi April 2020 Pilot release
 
 ### Overview:
 This distribution of Bitnobi software is intended for customer pilot deployments. The expectation is that the customer will use it for about a month for testing & evaluation and then will undeploy it.
 This distribution is not intended for extended enterprise use. 
 
-* For deployment instructions, please see the wiki: https://github.com/BitnobiInc/BitnobiFeb2020Pilot
+* For deployment instructions, please see the wiki: https://github.com/BitnobiInc/BitnobiApr2020Pilot
 * For customer support issues, please contact: hassan@bitnobi.com
 
 
