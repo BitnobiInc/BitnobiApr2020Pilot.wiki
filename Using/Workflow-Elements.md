@@ -31,7 +31,7 @@ Below is a summary of the element types. Clicking on the element name will jump 
 | |[Group](#group)| group rows that have the same values into summary rows and perform an aggregation on one of the columns.|
 | |[Join](#join)| combines two data flows based on the common columns in the two flows (like a SQL inner join)|
 | |[MapReduce](#mapreduce)| a data processing paradigm for condensing large volumes of data into useful aggregated results. |
-| |[Python](#python)| allows the user to create a Python function to modify the row contents or create new rows. |
+| |[Script](#script)| allows the user to create a Python or R function to modify the row contents or create new rows. |
 | |[Select](#select)| allows filtering out columns and/or filtering rows based on matching conditions (where clause)|
 | |[Union](#union) |concatenates two data sets with the same schema (like SQL Union). |
 |**Result**|| A valid workflow must have one and only one Result. |
@@ -138,10 +138,10 @@ followed by a Reduce function like:
 ```
 This will result in a data set with the "id" column listing a first name and the "value" column containing the number of times that first name was in the input dataset.
 
-## Python
-* allows writing a Python function to modify the data flow. 
-* in the properties of this element, there is an 'Open Python Editor' button that pops up an editor where you can compose your Python code.
-* pressing the "Sample Template" button will insert a sample program:
+## Script
+* allows writing a Python or R function to modify the data flow. 
+* in the properties of this element, there is an 'Open Editor' button that pops up an editor where you can compose your Python or R code.
+* pressing the "Sample Template" button will insert a sample program. Here is the Python version:
 ```
  # gets and displays preview input from canvas
 bitnobiInput = io.getInput()
@@ -157,7 +157,7 @@ io.writeOutput(['justin','1'])
 io.writeOutput(['john','2'])
 ```
 * Bitnobi provides the built-in functions `io.getInput()` for accessing the input data stream one row at a time and `io.writeOutput()` to write out one row at a time.
-* pressing the "Run" button in the upper right corner of the Python editor will execute the program with preview data and display the print statements in "Console" pane. The console output is for debugging only. You must press the "Run" button to generate preview output for the next element.
+* pressing the "Run" button in the lower right corner of the Python or R editor will execute the program with preview data and display the print statements in "Console" pane. The console output is for debugging only. You must press the "Run" button to generate preview output for the next element.
 * Now if you press the "Display output options" button it will pop up a pane to display the output from `io.writeOutput()` statements. This is the output data that will be relayed to the next workflow element.
 * pressing the "Save" button saves the code and exits the Python editor. Pressing "Apply" in the Python properties will populate the Preview pane. Note that the "Apply" button does not execute the Python code, it is important to press the "Run" button before existing the Python editor otherwise no output preview data will be generated.
 
