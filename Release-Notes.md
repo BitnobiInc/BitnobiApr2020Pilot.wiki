@@ -27,8 +27,6 @@ This distribution is not intended for extended enterprise use.
 ### Recent changes
 * new UI implementation using Angular 7 and Google Material Design components. 
 Also uses nginx to serve UI pages and provide a reverse-proxy to the backend container. 
-The purpose here was to improve the code maintainability and move away from the 
-old Angular.JS framework that had its final release in June 2018.
 * improvements to UI for a cleaner look, more consistent and streamlined user experience. 
 * new distribution installs everything into 4 docker containers: UI, backend, MongoDB and Jupyter-notebook.
 
