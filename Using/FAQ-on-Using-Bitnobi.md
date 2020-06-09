@@ -2,3 +2,7 @@
 
 Where can I find sample code for the `Script` workflow canvas element for reading Bitnobi input data and writing Bitnobi output data to the next cell?
 * If you press the "Sample Template" button in the Script Editor, it will paste in some sample code that reads the input data and writes to output data. There are sample templates for both Python and R.
+
+I dragged some elements onto the Workflow Canvas Editor, but I cannot connect them with arrows. Why?
+* you need to get data into the current element and press "Apply" before you can connect to the next element.
+* for example say you have the dragged the elements `Importer`, `Select` and `Result` onto your canvas. First you need to upload a CSV file to the `Importer`, press "Apply" and see the Preview Data. Now you can connect the `Importer` to the `Select` element.
