@@ -7,5 +7,6 @@
 - [[Report Charts]]
 - [[Federation Overview]]
 - [[Sample data files]]
+- [[FAQ on Using Bitnobi]]
 
 
