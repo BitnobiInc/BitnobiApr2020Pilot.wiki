@@ -22,7 +22,7 @@ _How do I read in Bitnobi input data in a `Script` element using R?_
 
 ***
 
-_How can I read in Bitnobi input data in a `Script` element into a pandas dataframe?_
+_How can I read in Bitnobi input data in a `Script` element into a python pandas dataframe?_
 * in a python script, the input CSV filename is available as `io.input_file` and the output CSV filename is `io.output_file`:
 ```
 import pandas as pd
