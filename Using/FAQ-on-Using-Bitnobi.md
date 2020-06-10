@@ -1,5 +1,3 @@
-## Frequently Asked Questions about Using Bitnobi
-
 
 _I dragged some elements onto the Workflow Canvas Editor, but I cannot connect them with arrows. Why?_
 * you need to get data into the current element and press "Apply" before you can connect to the next element.
