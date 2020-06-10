@@ -26,9 +26,10 @@ _How can I read in Bitnobi input data in a `Script` element into a python pandas
 * in a python script, the input CSV filename is available as `io.input_file` and the output CSV filename is `io.output_file`:
 ```
 import pandas as pd
-df= pd.read_csv(io.input_file)
+df = pd.read_csv(io.input_file)
+print(df)
 df.to_csv(io.output_file)
-print(file)
+
 ```
 
 ***
