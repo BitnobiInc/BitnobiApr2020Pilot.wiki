@@ -8,8 +8,8 @@ _I dragged some elements onto the Workflow Canvas Editor, but I cannot connect t
 _Where can I find sample code for the `Script` workflow canvas element for reading Bitnobi input data and writing Bitnobi output data to the next cell?_
 * If you press the "Sample Template" button in the Script Editor, it will paste in some sample code that reads the input data and writes to output data. There are sample templates for both Python and R.
 
-_Is it possible to perform any kind of filtering with the canvas? Say I want to select all the female patients from an imported dataset._
-* To do filtering you can use the Select element. It allows you to attach a "where" condition to a specific column. When matching string values you can use the "like" condition to specify a matching substring.
-
 _How do I read in Bitnobi input data in a `Script` element using R?_
 * In R scripting, the Bitnobi input data is accessible through the `get_input()` function. For example you can print the entire input set with `print(get_input())`.
+
+_Is it possible to perform any kind of filtering with the canvas? Say I want to select all the female patients from an imported dataset._
+* To do filtering you can use the `Select` element. It allows you to attach a "where" condition to a specific column. When matching string values you can use the "like" condition to specify a matching substring.
