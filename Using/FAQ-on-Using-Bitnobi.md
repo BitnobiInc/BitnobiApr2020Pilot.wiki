@@ -31,7 +31,7 @@ print(df)
 df.to_csv(io.output_file)
 
 ```
-
+* the output of `print()` statements are only visible in the `Script` editor. They are only for your debugging purposes and will not appear in the Bitnobi output data flow.
 ***
 
 
