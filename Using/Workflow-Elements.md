@@ -157,7 +157,7 @@ io.writeOutput(['justin','1'])
 io.writeOutput(['john','2'])
 ```
 * Bitnobi provides the built-in functions `io.getInput()` for accessing the input data stream one row at a time and `io.writeOutput()` to write out one row at a time.
-* pressing the "Run" button in the lower right corner of the Python or R editor will execute the program with preview data and display the print statements in "Console" pane. The console output is for debugging only. You must press the "Run" button to generate preview output for the next element.
+* pressing the "Run" button in the lower right corner of the Python or R editor will execute the program with preview data and display the print statements in "Console" pane. The console output is for debugging only and will not appear in the Bitnobi output data flow. You must press the "Run" button to generate preview output for the next element.  
 * Now if you press the "Display output options" button it will pop up a pane to display the output from `io.writeOutput()` statements. This is the output data that will be relayed to the next workflow element.
 * pressing the "Save" button saves the code and exits the Python editor. Pressing "Apply" in the Python properties will populate the Preview pane. Note that the "Apply" button does not execute the Python code, it is important to press the "Run" button before existing the Python editor otherwise no output preview data will be generated.
 
