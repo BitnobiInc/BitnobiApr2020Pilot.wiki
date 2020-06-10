@@ -11,3 +11,5 @@ _Where can I find sample code for the `Script` workflow canvas element for readi
 _Is it possible to perform any kind of filtering with the canvas? Say I want to select all the female patients from an imported dataset._
 * To do filtering you can use the Select element. It allows you to attach a "where" condition to a specific column. When matching string values you can use the "like" condition to specify a matching substring.
 
+_How do I read in Bitnobi input data in a `Script` element using R?_
+* In R scripting, the Bitnobi input data is accessible through the `get_input()` function. For example you can print the entire input set with `print(get_input())`.
