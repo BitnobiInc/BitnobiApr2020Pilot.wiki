@@ -13,3 +13,12 @@ _How do I read in Bitnobi input data in a `Script` element using R?_
 
 _Is it possible to perform any kind of filtering with the canvas? Say I want to select all the female patients from an imported dataset._
 * To do filtering you can use the `Select` element. It allows you to attach a "where" condition to a specific column. When matching string values you can use the "like" condition to specify a matching substring.
+
+How can I read in Bitnobi input data in a `Script` element into a pandas dataframe?
+* in a python script, the input CSV filename is available as `io.input_file`
+```
+import pandas as pd
+file = pd.read_csv(io.input_file)
+print(file)
+```
+
