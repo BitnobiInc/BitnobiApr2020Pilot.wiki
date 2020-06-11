@@ -15,8 +15,9 @@ _Where can I find sample code for the `Script` workflow canvas element for readi
 
 ***
 
-_How do I read in Bitnobi input data in a `Script` element using R?_
+_How do I read in Bitnobi input data and write output data in a `Script` element using R?_
 * In R scripting, the Bitnobi input data is accessible through the `get_input()` function. For example you can print the entire input set with `print(get_input())`.
+* In R scripting you can write data to the next Bitnobi element with the function `write_output(data)`. 
 
 ***
 
@@ -29,6 +30,29 @@ print(df)
 df.to_csv(io.output_file)
 ```
 * the output of `print()` statements are only visible in the `Script` editor. They are only for your debugging purposes and will not appear in the Bitnobi output data flow.
+
+***
+
+_What does Editor do in datasource::sql? A SQL script? To perform complex query?_
+* For the SQL workflow element there are two dialogs:
+  * SQL connection - defining a connection to a remote SQL server. attach a name, host, port, credentials and SQL type. Has a button for testing the connection. Once defined, this connection definition is kept for this user and can be re-used on other workflows.
+  * SQL query editor - Enter the SQL query to be executed using the specified connection. Data that is retrieved is displayed in Preview and becomes a datasource for the workflow.
+
+***
+
+_Custom Workflow Element: Is this block solely for editing data? What language does it use? Can it perform other tasks?_
+* the Custom workflow element executes Javascript and is called once per row of data. This is convenient for composing a new column based on a manipulation of existing columns.
+
+***
+
+_Select Workflow Element: Is it possible to perform such filtering at once: filter to ARM column having values of 'A' or 'B' or 'C'?_
+* the where condition is restricted to a simple comparison (e.g. <, =, like). If there is a feature that you really need, please let me know and we will consider add it to our product.
+
+***
+
+_Join: Is this inner join (intersection) only?_
+* Yes, inner join only
+
 ***
 
 
