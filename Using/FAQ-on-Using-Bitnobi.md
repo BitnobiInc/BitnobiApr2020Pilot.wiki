@@ -46,7 +46,7 @@ _Custom Workflow Element: Is this block solely for editing data? What language d
 ***
 
 _Select Workflow Element: Is it possible to perform such filtering at once: filter to ARM column having values of 'A' or 'B' or 'C'?_
-* the where condition is restricted to a simple comparison (e.g. <, =, like). If there is a feature that you really need, please let me know and we will consider add it to our product.
+* the Select where condition is restricted to a simple comparison (e.g. <, =, like). If there is a feature that you really need, please let us know and we will consider it for our product.
 
 ***
 
@@ -66,3 +66,5 @@ _Is it possible for a Bitnobi workflow to bifurcate at some point? E.g. Run two 
 * A Bitnobi workflow can have exactly one result set. If you want to run two different scripts on the same datasource you must create two workflows.
 
 ***
+_In the Workflow Editor data preview, why does every column show as string?_
+* The Importer element treats all columns as string. You need to use the Alter element to change column datatype. Other datasource types (e.g. SQL) assign the proper data type automatically.
