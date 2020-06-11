@@ -54,5 +54,15 @@ _Join: Is this inner join (intersection) only?_
 * Yes, inner join only
 
 ***
+_What is Jupyter notebook output of a workflow? I tried and couldn't export anything._
+* There is a Jupyter Notebooks docker container deployed along with Bitnobi. Exporting to Jupyter will create a .csv file in the notebook filespace. Need to open the Jupyter notebook UI to see it and can then import the .CSV into a notebook. Jupyter is running on http port 8888 on the Bitnobi VM. 
 
+***
+_Can reports (graphs) be exported? I was able to create some graphs but didn't find out how to export them._
+* You can send a link to another Bitnobi user for viewing one of your reports. Can also print to pdf from the Browser.
 
+***
+_Is it possible for a Bitnobi workflow to bifurcate at some point? E.g. Run two different scripts out of the same dataset._
+* A Bitnobi workflow can have exactly one result set. If you want to run two different scripts on the same datasource you must create two workflows.
+
+***
