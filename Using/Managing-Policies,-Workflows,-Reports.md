@@ -1,8 +1,8 @@
-The Bitnobi UI displays lists of Workflows, Policies and Reports that you have created and provides a common UI for managing and searching these items.
+The Bitnobi UI displays lists of Workflows, Policies, Reports and Esports that you have created and provides a common UI for managing and searching these items.
 
 ### Common List Behaviours
-* **Property Select Button Row** - a user can hide/unhide list item properties (e.g. Name, Description, User ) by clicking on the corresponding item in the top row of buttons ().
-* **Filter Field** - immediately below the property select button row is the filter field. Any text that you enter here will match against the name/description/user columns and only those rows that have matching text will be displayed.
+* **Settings Dropdown** - a user can hide/unhide list item properties (e.g. Name, Description, User ) by clicking on the "gear" icon and then checking/unchecking the corresponding items in the dropdown list.
+* **Search Field** - In the upper right hand corner of the pane is the filter field. Any text that you enter here will match against the name/description/user columns and only those rows that have matching text will be displayed.
 * **Column Sort** - clicking on a column header will sort the list order based on ascending/descending/unsorted order for that column.
 * **Common Properties** - lists for Workflows, Policies and Reports will display properties for:
   * `Name` - name assigned to the item.
