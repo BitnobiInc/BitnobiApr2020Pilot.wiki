@@ -1,4 +1,4 @@
-The Bitnobi UI displays lists of Workflows, Policies, Reports and Esports that you have created and provides a common UI for managing and searching these items.
+The Bitnobi UI displays lists of Workflows, Policies, Reports and Exports that you have created and provides a common UI for managing and searching these items.
 
 ### Common List Behaviours
 * **Settings Dropdown** - a user can hide/unhide list item properties (e.g. Name, Description, User ) by clicking on the "gear" icon and then checking/unchecking the corresponding items in the dropdown list.
