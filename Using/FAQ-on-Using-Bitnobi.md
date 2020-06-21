@@ -67,4 +67,4 @@ _Is it possible for a Bitnobi workflow to bifurcate at some point? E.g. Run two 
 
 ***
 _In the Workflow Editor data preview, why does every column show as string?_
-* The Importer element treats all columns as string. You need to use the Alter element to change column datatype. Other datasource types (e.g. SQL) assign the proper data type automatically.
+* The Importer element treats all columns as string. You need to use the Alter element to change column datatype. Other datasource types (e.g. SQL) assign the proper data type automatically. The place where column types are important is for the Select element where clauses. It does comparisons differently for string than for numeric types.
