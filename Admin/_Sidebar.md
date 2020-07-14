@@ -7,6 +7,8 @@
 - [[Configure Federated Bitnobi]]
 - [[Backup and Restore]]
 - [[Upgrading Bitnobi]]
+- [[Change Log]]
+
 
 
 
