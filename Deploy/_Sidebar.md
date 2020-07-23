@@ -9,7 +9,6 @@
   - [[Create Initial AWS VM]]
   - [[Create letsencrypt cert on AWS VM]]
 - Deploy Bitnobi
-  - [[Deploy JupyterHub]]
   - [[Deploy Bitnobi (default)]]
   - [[Deploy Bitnobi (w CA signed cert)]]
 - [[Smoke Test]]
